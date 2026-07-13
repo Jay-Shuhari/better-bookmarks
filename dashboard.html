@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Better Bookmarks — Dashboard</title>
+  <link rel="stylesheet" href="lib/common.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar bb-scroll">
+      <div class="brand">
+        <span class="bb-icon lg"></span>
+        <span class="brand-name">Better Bookmarks</span>
+      </div>
+
+      <button class="bb-btn primary full" id="captureBtn"></button>
+      <button class="bb-btn full" id="importAllBtn"></button>
+      <button class="bb-btn full" id="importTextBtn"></button>
+
+      <div class="nav-section">
+        <div class="nav-item active" data-view="all" id="navAll"></div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-label">Stacks</div>
+        <div id="stackNav"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <div class="search-wrap">
+          <span class="bb-icon search-icon"></span>
+          <input type="text" id="search" placeholder="Search everything..." />
+        </div>
+        <div class="header-title" id="headerTitle">All Links</div>
+      </header>
+
+      <div class="grid bb-scroll" id="grid"></div>
+      <p class="empty-state" id="emptyState" hidden>Nothing here yet. Capture your open tabs, import your bookmarks, or paste a list of links to get started.</p>
+    </main>
+  </div>
+
+  <!-- Import modal -->
+  <div class="bb-overlay" id="importOverlay" hidden>
+    <div class="bb-modal">
+      <h3><span class="bb-icon"></span> Import links</h3>
+      <p>Paste a JSON array like <code>[{"url":"...","title":"...","note":"..."}]</code>, or just paste plain URLs, one per line.</p>
+      <textarea id="importText" rows="8" placeholder="https://example.com&#10;https://example.org"></textarea>
+      <input type="text" id="importStackName" placeholder="Name for this new Stack (optional)" style="margin-top:8px" />
+      <div class="bb-modal-actions">
+        <button class="bb-btn ghost" id="importCancel">Cancel</button>
+        <button class="bb-btn primary" id="importConfirm">Import</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share stub modal -->
+  <div class="bb-overlay" id="shareOverlay" hidden>
+    <div class="bb-modal">
+      <h3><span class="bb-icon"></span> <span id="shareTitle">Share</span></h3>
+      <p id="shareBody"></p>
+      <div class="bb-modal-actions">
+        <button class="bb-btn primary" id="shareClose">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/icons.js"></script>
+  <script src="lib/storage.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

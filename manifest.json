@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Better Bookmarks",
+  "version": "0.2.0",
+  "description": "Save, organize, and (soon) share Stacks of tabs with notes attached.",
+  "permissions": ["bookmarks", "tabs", "storage"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

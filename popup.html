@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Better Bookmarks</title>
+  <link rel="stylesheet" href="lib/common.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="search-wrap">
+        <span class="bb-icon sm search-icon"></span>
+        <input type="text" id="search" placeholder="Search Stacks & links..." autofocus />
+      </div>
+      <button class="bb-btn icon-only ghost" id="expandBtn" title="Open dashboard"></button>
+    </header>
+
+    <div class="quick-actions">
+      <button class="bb-btn" id="captureBtn"></button>
+      <button class="bb-btn" id="importBtn"></button>
+    </div>
+
+    <div class="results bb-scroll" id="results"></div>
+    <p class="empty-state" id="emptyState" hidden>Nothing here yet — capture your open tabs or import your bookmarks to get started.</p>
+  </div>
+
+  <script src="lib/icons.js"></script>
+  <script src="lib/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
